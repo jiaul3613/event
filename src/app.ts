@@ -1,7 +1,8 @@
 import express, { Application, NextFunction, Request, Response } from 'express';
 import cors from 'cors';
 import authRouter from './modules/auth/auth.route';
-import eventRouter  from './modules/event/event.route';
+import eventRouter from './modules/event/event.route';
+import { BookingRoutes } from './modules/booking/booking.route';
 
 const app: Application = express();
 
@@ -17,7 +18,8 @@ app.get('/', (req: Request, res: Response) => {
 
 // API Routes
 app.use('/api/v1/auth', authRouter);
-app.use('/api/v1', eventRouter);
+app.use('/api/v1/events', eventRouter);
+app.use('/api/v1/bookings', BookingRoutes);
 
 // 404 Handler
 app.use((req: Request, res: Response) => {

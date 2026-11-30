@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { AppError } from '../utils/AppError';
@@ -101,45 +100,4 @@ export const authorizeRoles = (...allowedRoles: UserRole[]) => {
       next(error);
     }
   };
-=======
-import { Request, Response, NextFunction } from "express";
-import jwt, { JwtPayload } from "jsonwebtoken";
-import { AppError } from "../utils/AppError";
-import config from "../config/env"; // verify filename: evn vs env
-
-interface JwtUserPayload extends JwtPayload {
-  id?: number | string;
-}
-
-export const requireAuth = (req: Request, _res: Response, next: NextFunction) => {
-  const authHeader = req.headers.authorization;
-
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    return next(new AppError(401, "Unauthorized"));
-  }
-
-  const token = authHeader.split(" ")[1]?.trim();
-  if (!token) {
-    return next(new AppError(401, "Unauthorized"));
-  }
-
-  if (!config.jwt_secret) {
-    return next(new AppError(500, "JWT secret is not configured"));
-  }
-
-  try {
-    const decoded = jwt.verify(token, config.jwt_secret) as JwtUserPayload;
-    const userId = Number(decoded?.id);
-
-    if (!Number.isInteger(userId) || userId <= 0) {
-      return next(new AppError(401, "Unauthorized"));
-    }
-
-    req.user = { id: userId };
-    return next();
-  } catch (error) {
-    console.error("JWT verification failed:", error);
-    return next(new AppError(401, "Unauthorized"));
-  }
->>>>>>> a99466f640d76265f81baf2b22f5ad137197e0ae
 };

@@ -25,7 +25,6 @@ export const createEventInDB = async (
       location,
       total_seats,
       available_seats,
-<<<<<<< HEAD
       price,
       organizer_id
     )
@@ -44,22 +43,6 @@ export const createEventInDB = async (
       created_at,
       updated_at;
   `;
-=======
-      price,
-      organizer_id,
-    } = payload;
-  
-    const result = await pool.query(
-      `INSERT INTO events (title, description, category, date, location, total_seats, available_seats, price, organizer_id)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-       RETURNING *;`,
-      [title, description, category, date, location, total_seats,available_seats, price, organizer_id]
-    );
-  
-    return result.rows[0];
-  };
-  
->>>>>>> a99466f640d76265f81baf2b22f5ad137197e0ae
 
   const values = [
     title,
